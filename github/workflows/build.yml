@@ -1,0 +1,15 @@
+name: Build PS2 ELF
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ps2dev/ps2dev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Game
+        run: make
+      - name: Upload Game ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorldCup-PS2
+          path: WorldCup.elf
